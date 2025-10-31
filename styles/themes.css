@@ -1,0 +1,504 @@
+themes.css
+/* Theme styles for Quiz Game */
+
+/* Light Theme (Default) */
+:root {
+    /* Colors */
+    --primary-color: #3b82f6;
+    --primary-dark: #2563eb;
+    --primary-light: #60a5fa;
+    --secondary-color: #10b981;
+    --accent-color: #f59e0b;
+    --danger-color: #ef4444;
+    --warning-color: #f97316;
+    --success-color: #10b981;
+    
+    /* Text Colors */
+    --text-primary: #1f2937;
+    --text-secondary: #6b7280;
+    --text-muted: #9ca3af;
+    --text-inverse: #ffffff;
+    
+    /* Background Colors */
+    --bg-primary: #ffffff;
+    --bg-secondary: #f9fafb;
+    --bg-tertiary: #f3f4f6;
+    --bg-card: #ffffff;
+    --bg-overlay: rgba(0, 0, 0, 0.5);
+    
+    /* Border Colors */
+    --border-color: #e5e7eb;
+    --border-light: #f3f4f6;
+    
+    /* Shadow */
+    --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+    
+    /* Quiz-specific colors */
+    --quiz-correct: #10b981;
+    --quiz-incorrect: #ef4444;
+    --quiz-neutral: #6b7280;
+    --quiz-highlight: #fbbf24;
+    
+    /* Gradient backgrounds */
+    --gradient-primary: linear-gradient(135deg, #3b82f6, #2563eb);
+    --gradient-success: linear-gradient(135deg, #10b981, #059669);
+    --gradient-warning: linear-gradient(135deg, #f59e0b, #d97706);
+    --gradient-danger: linear-gradient(135deg, #ef4444, #dc2626);
+}
+
+/* Dark Theme */
+[data-theme="dark"] {
+    /* Text Colors */
+    --text-primary: #f9fafb;
+    --text-secondary: #d1d5db;
+    --text-muted: #9ca3af;
+    --text-inverse: #1f2937;
+    
+    /* Background Colors */
+    --bg-primary: #111827;
+    --bg-secondary: #1f2937;
+    --bg-tertiary: #374151;
+    --bg-card: #1f2937;
+    --bg-overlay: rgba(0, 0, 0, 0.7);
+    
+    /* Border Colors */
+    --border-color: #374151;
+    --border-light: #4b5563;
+    
+    /* Shadow adjustments for dark theme */
+    --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.3);
+    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.4), 0 2px 4px -1px rgba(0, 0, 0, 0.3);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.4), 0 4px 6px -2px rgba(0, 0, 0, 0.3);
+    --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.4), 0 10px 10px -5px rgba(0, 0, 0, 0.3);
+    
+    /* Quiz-specific colors for dark theme */
+    --quiz-correct: #34d399;
+    --quiz-incorrect: #f87171;
+    --quiz-neutral: #9ca3af;
+    --quiz-highlight: #fbbf24;
+    
+    /* Gradient backgrounds for dark theme */
+    --gradient-primary: linear-gradient(135deg, #3b82f6, #1d4ed8);
+    --gradient-success: linear-gradient(135deg, #34d399, #10b981);
+    --gradient-warning: linear-gradient(135deg, #fbbf24, #f59e0b);
+    --gradient-danger: linear-gradient(135deg, #f87171, #ef4444);
+}
+
+/* Theme transition */
+* {
+    transition: background-color var(--transition-normal), 
+                color var(--transition-normal), 
+                border-color var(--transition-normal),
+                box-shadow var(--transition-normal);
+}
+
+/* Theme-specific component adjustments */
+
+/* Header adjustments */
+[data-theme="dark"] .header {
+    background: var(--gradient-primary);
+}
+
+/* Category card adjustments */
+[data-theme="dark"] .category-card {
+    background-color: var(--bg-card);
+    border-color: var(--border-color);
+}
+
+[data-theme="dark"] .category-card:hover {
+    border-color: var(--primary-color);
+    box-shadow: var(--shadow-lg);
+}
+
+/* Quiz setup adjustments */
+[data-theme="dark"] .setup-options {
+    background-color: var(--bg-card);
+    border-color: var(--border-color);
+}
+
+/* Quiz screen adjustments */
+[data-theme="dark"] .quiz-header {
+    background-color: var(--bg-card);
+    border-color: var(--border-color);
+}
+
+[data-theme="dark"] .question-card {
+    background-color: var(--bg-card);
+    border-color: var(--border-color);
+}
+
+[data-theme="dark"] .answer-option {
+    background-color: var(--bg-card);
+    border-color: var(--border-color);
+}
+
+[data-theme="dark"] .answer-option:hover {
+    border-color: var(--primary-color);
+}
+
+/* Results screen adjustments */
+[data-theme="dark"] .stat-card {
+    background-color: var(--bg-card);
+    border-color: var(--border-color);
+}
+
+/* Statistics screen adjustments */
+[data-theme="dark"] .overview-card {
+    background-color: var(--bg-card);
+    border-color: var(--border-color);
+}
+
+[data-theme="dark"] .category-chart {
+    background-color: var(--bg-card);
+    border-color: var(--border-color);
+}
+
+[data-theme="dark"] .activity-list {
+    background-color: var(--bg-card);
+    border-color: var(--border-color);
+}
+
+/* Settings screen adjustments */
+[data-theme="dark"] .settings-section {
+    background-color: var(--bg-card);
+    border-color: var(--border-color);
+}
+
+/* Modal adjustments */
+[data-theme="dark"] .modal-content {
+    background-color: var(--bg-card);
+    border-color: var(--border-color);
+}
+
+[data-theme="dark"] .modal-header,
+[data-theme="dark"] .modal-footer {
+    border-color: var(--border-color);
+}
+
+/* Form elements */
+[data-theme="dark"] .select-input,
+[data-theme="dark"] .form-group input,
+[data-theme="dark"] .form-group textarea,
+[data-theme="dark"] .correct-answer-select {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    border-color: var(--border-color);
+}
+
+[data-theme="dark"] .select-input:focus,
+[data-theme="dark"] .form-group input:focus,
+[data-theme="dark"] .form-group textarea:focus,
+[data-theme="dark"] .correct-answer-select:focus {
+    border-color: var(--primary-color);
+}
+
+/* Toggle switch adjustments */
+[data-theme="dark"] .toggle-switch label {
+    background-color: var(--border-color);
+}
+
+[data-theme="dark"] .toggle-switch input:checked + label {
+    background-color: var(--primary-color);
+}
+
+/* Custom quiz form adjustments */
+[data-theme="dark"] .questions-container {
+    background-color: var(--bg-secondary);
+    border-color: var(--border-color);
+}
+
+[data-theme="dark"] .custom-question {
+    background-color: var(--bg-card);
+    border-color: var(--border-color);
+}
+
+[data-theme="dark"] .question-header {
+    border-color: var(--border-light);
+}
+
+/* Activity item adjustments */
+[data-theme="dark"] .activity-item {
+    border-color: var(--border-light);
+}
+
+[data-theme="dark"] .activity-item:hover {
+    background-color: var(--bg-secondary);
+}
+
+/* Theme toggle button */
+.theme-toggle {
+    position: relative;
+    width: 40px;
+    height: 40px;
+    border-radius: var(--radius-md);
+    background-color: rgba(255, 255, 255, 0.1);
+    border: none;
+    color: var(--text-inverse);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.theme-toggle:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+    transform: translateY(-1px);
+}
+
+.theme-toggle i {
+    font-size: var(--font-size-lg);
+    transition: transform var(--transition-fast);
+}
+
+.theme-toggle:hover i {
+    transform: rotate(180deg);
+}
+
+/* Quiz state colors */
+.answer-option.correct {
+    background: var(--quiz-correct);
+    border-color: var(--quiz-correct);
+    color: var(--text-inverse);
+}
+
+.answer-option.incorrect {
+    background: var(--quiz-incorrect);
+    border-color: var(--quiz-incorrect);
+    color: var(--text-inverse);
+}
+
+.answer-option.selected {
+    background: var(--primary-color);
+    border-color: var(--primary-color);
+    color: var(--text-inverse);
+}
+
+/* Timer state colors */
+.timer-container.warning {
+    background: var(--quiz-highlight);
+    color: var(--text-inverse);
+}
+
+.timer-container.danger {
+    background: var(--quiz-incorrect);
+    color: var(--text-inverse);
+}
+
+/* Progress bar colors */
+.progress-fill {
+    background: var(--gradient-primary);
+}
+
+/* Score colors */
+.score-value {
+    color: var(--primary-color);
+}
+
+.final-score span:first-child {
+    color: var(--primary-color);
+}
+
+/* Stat card icons */
+.stat-card i {
+    color: var(--primary-color);
+}
+
+/* Category card icons */
+.category-card i {
+    color: var(--primary-color);
+}
+
+/* Logo icon */
+.logo i {
+    color: var(--accent-color);
+}
+
+/* Accessibility improvements for themes */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        transition: none !important;
+        animation: none !important;
+    }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+    :root {
+        --border-color: #000000;
+        --text-primary: #000000;
+        --bg-primary: #ffffff;
+    }
+    
+    [data-theme="dark"] {
+        --border-color: #ffffff;
+        --text-primary: #ffffff;
+        --bg-primary: #000000;
+    }
+}
+
+/* Print styles */
+@media print {
+    :root {
+        --bg-primary: #ffffff;
+        --text-primary: #000000;
+        --border-color: #000000;
+    }
+    
+    .header,
+    .modal,
+    .loading-overlay {
+        display: none !important;
+    }
+    
+    .category-card,
+    .question-card,
+    .stat-card {
+        box-shadow: none;
+        border: 1px solid #000000;
+        break-inside: avoid;
+    }
+}
+
+/* Focus styles for accessibility */
+.btn:focus,
+.select-input:focus,
+.form-group input:focus,
+.form-group textarea:focus,
+.correct-answer-select:focus {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 2px;
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+    .loading-spinner {
+        animation: none;
+    }
+    
+    .category-card:hover,
+    .answer-option:hover,
+    .stat-card:hover {
+        transform: none;
+    }
+}
+
+/* Color scheme support */
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme]) {
+        /* Auto-apply dark theme if user prefers it */
+        --text-primary: #f9fafb;
+        --text-secondary: #d1d5db;
+        --text-muted: #9ca3af;
+        --text-inverse: #1f2937;
+        
+        --bg-primary: #111827;
+        --bg-secondary: #1f2937;
+        --bg-tertiary: #374151;
+        --bg-card: #1f2937;
+        --bg-overlay: rgba(0, 0, 0, 0.7);
+        
+        --border-color: #374151;
+        --border-light: #4b5563;
+    }
+}
+
+/* Theme persistence indicator */
+.theme-indicator {
+    position: fixed;
+    top: 10px;
+    right: 10px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background-color: var(--primary-color);
+    opacity: 0.3;
+    pointer-events: none;
+    z-index: 9999;
+}
+
+/* Theme transition overlay */
+.theme-transition-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: var(--bg-primary);
+    z-index: 9998;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--transition-fast);
+}
+
+.theme-transition-overlay.active {
+    opacity: 1;
+    pointer-events: all;
+}
+
+/* Quiz-specific theme variations */
+.quiz-theme-science {
+    --primary-color: #3b82f6;
+    --accent-color: #06b6d4;
+}
+
+.quiz-theme-history {
+    --primary-color: #8b5cf6;
+    --accent-color: #a855f7;
+}
+
+.quiz-theme-geography {
+    --primary-color: #10b981;
+    --accent-color: #059669;
+}
+
+.quiz-theme-literature {
+    --primary-color: #f59e0b;
+    --accent-color: #d97706;
+}
+
+.quiz-theme-sports {
+    --primary-color: #ef4444;
+    --accent-color: #dc2626;
+}
+
+.quiz-theme-entertainment {
+    --primary-color: #ec4899;
+    --accent-color: #db2777;
+}
+
+/* Apply theme variations to category cards */
+.category-card[data-category="17"] {
+    --primary-color: #3b82f6;
+}
+
+.category-card[data-category="23"] {
+    --primary-color: #8b5cf6;
+}
+
+.category-card[data-category="22"] {
+    --primary-color: #10b981;
+}
+
+.category-card[data-category="10"] {
+    --primary-color: #f59e0b;
+}
+
+.category-card[data-category="11"],
+.category-card[data-category="12"],
+.category-card[data-category="14"],
+.category-card[data-category="15"] {
+    --primary-color: #ec4899;
+}
+
+.category-card[data-category="18"],
+.category-card[data-category="19"] {
+    --primary-color: #06b6d4;
+}
+
+.category-card[data-category="27"] {
+    --primary-color: #f97316;
+}
